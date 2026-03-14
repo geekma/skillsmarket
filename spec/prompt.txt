@@ -1,0 +1,13 @@
+"你现在是一位负责构建千万级并发的顶级 Web 架构师。请阅读我们共同确定的 mcp-market-prd.md 和 mcp-crawler-backend-spec.md。
+
+在生成代码时，你必须遵守以下世界级标准：
+
+前端使用 Next.js App Router，并在 layout.tsx 做好极致的 SEO metadata 和 JSON-LD 注入。
+
+所有的 API 交互（如记录用户点击复制的动作）必须设计为防抖和异步，不得阻塞主线程。
+
+数据库必须使用 Prisma ORM，并提供初始化 Serverless PostgreSQL 的迁移脚本。
+
+爬虫模块必须被封装为独立的可测试服务，支持通过 Trigger.dev 或独立 Worker 运行，严禁在 Next.js 主进程中跑死循环。
+
+请首先输出项目根目录的结构树，然后从初始化 package.json 开始你的工作。

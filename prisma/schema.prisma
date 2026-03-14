@@ -1,0 +1,357 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+/// Administrator users for the backend panel
+model AdminUser {
+  id                 String   @id @default(cuid())
+  username           String   @unique
+  password           String
+  mustChangePassword Boolean  @default(true)
+  passwordChangedAt  DateTime @default(now())
+  createdAt          DateTime @default(now())
+}
+
+/// Categories for grouping MCP Servers and Agent Skills
+model Category {
+  id          String              @id @default(cuid())
+  /// Unique identifier used for matching or slugs
+  name        String              @unique
+  /// Display name in Chinese
+  nameZh      String
+  description String?
+  /// Icon name (Lucide) or Emoji
+  icon        String?
+  /// Sorting order in lists
+  order       Int                 @default(0)
+  createdAt   DateTime            @default(now())
+  updatedAt   DateTime            @updatedAt
+  translations String?             // JSON object for dynamic language translations
+  mcpServers  McpServerCategory[]
+  skills      SkillCategory[]
+}
+
+/// Model for MCP (Model Context Protocol) Servers
+model McpServer {
+  id                String              @id @default(cuid())
+  /// Internal unique name
+  name              String              @unique
+  /// SEO-friendly URL slug
+  slug              String              @unique
+  description       String
+  descriptionZh     String
+  summary           String?
+  summaryZh         String?
+  githubUrl         String?
+  npmPackage        String?
+  logoUrl           String?
+  author            String?
+  stars             Int                 @default(0)
+  views             Int                 @default(0)
+  /// Security classification: GREEN, YELLOW, RED
+  securityLevel     String              @default("GREEN")
+  securityNote      String?
+  securityNoteZh    String?
+  /// How to install: npx, docker, etc.
+  installMethod     String              @default("npx")
+  isActive          Boolean             @default(true)
+  isFeatured        Boolean             @default(false)
+  /// Approval status: PENDING, PUBLISHED, REJECTED
+  status            String              @default("PUBLISHED")
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+  translations      String?             // JSON object for dynamic language translations
+  geekInstallHelp   String?
+  geekInstallHelpEn String?
+  noobInstallHelp   String?
+  noobInstallHelpEn String?
+  parameters        String?
+  /// Project architecture / high-level design
+  architecture      String?
+  architectureZh    String?
+  /// Folder structure overview
+  folderStructure   String?
+  folderStructureZh String?
+  /// Key file descriptions
+  keyFiles          String?
+  keyFilesZh        String?
+  /// Main features or tools (JSON string or formatted text)
+  capabilities      String?
+  /// Detailed tools list (JSON string)
+  tools             String?
+  /// Detailed resources list (JSON string)
+  resources         String?
+  /// Detailed prompts list (JSON string)
+  prompts           String?
+  /// System requirements or dependencies (JSON string)
+  dependencies      String?
+  installTemplates  InstallTemplate[]
+  categories        McpServerCategory[]
+  requiredEnvs      RequiredEnv[]
+  workflowItems     WorkflowItem[]
+}
+
+/// Joint table for McpServer and Category (Many-to-Many)
+model McpServerCategory {
+  mcpServerId String
+  categoryId  String
+  category    Category  @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  mcpServer   McpServer @relation(fields: [mcpServerId], references: [id], onDelete: Cascade)
+
+  @@id([mcpServerId, categoryId])
+}
+
+/// Client platforms/apps that can host MCPs or Skills (e.g., Claude, Cursor)
+model ClientApplication {
+  id                    String                 @id @default(cuid())
+  name                  String                 @unique
+  slug                  String                 @unique
+  logoUrl               String?
+  /// Format for configuration: json, yaml, etc.
+  configFormat          String                 @default("json")
+  /// Tooltip or hint for where the config file is located
+  isActive              Boolean                @default(true)
+  order                 Int                    @default(0)
+  iconName              String?                // For @lobehub/icons
+  
+  // 新增字段
+  supportsMcp           Boolean                @default(true)
+  supportsSkills        Boolean                @default(true)
+  mcpConfigPaths        String?                // JSON: { macOS: string, Windows: string, Linux: string }
+  skillConfigPaths      String?                // JSON: { macOS: string, Windows: string, Linux: string }
+  mcpStepsZh            String?                // JSON: { macOS: string[], Windows: string[], Linux: string[] }
+  mcpStepsEn            String?                // JSON: { macOS: string[], Windows: string[], Linux: string[] }
+  skillStepsZh          String?                // JSON: { macOS: string[], Windows: string[], Linux: string[] }
+  skillStepsEn          String?                // JSON: { macOS: string[], Windows: string[], Linux: string[] }
+
+  createdAt             DateTime               @default(now())
+  updatedAt             DateTime               @updatedAt
+  translations          String?                // JSON object for dynamic language translations
+  installTemplates      InstallTemplate[]
+  skillInstallTemplates SkillInstallTemplate[]
+}
+
+/// Installation template for a specific MCP on a specific Client App
+model InstallTemplate {
+  id                  String            @id @default(cuid())
+  mcpServerId         String
+  clientApplicationId String
+  /// The command or snippet to use for installation
+  templateCode        String
+  /// The command to use for one-click installation (e.g. npx ...)
+  installCommand      String?
+  /// The type of installation (e.g., 'json', 'cli', 'uvx', 'pip')
+  templateType        String            @default("json")
+  createdAt           DateTime          @default(now())
+  updatedAt           DateTime          @updatedAt
+  clientApplication   ClientApplication @relation(fields: [clientApplicationId], references: [id], onDelete: Cascade)
+  mcpServer           McpServer         @relation(fields: [mcpServerId], references: [id], onDelete: Cascade)
+
+  @@index([mcpServerId, clientApplicationId])
+}
+
+/// Environment variable requirements for an MCP Server
+model RequiredEnv {
+  id          String    @id @default(cuid())
+  mcpServerId String
+  /// The shell environment variable name
+  envKey      String
+  label       String
+  labelZh     String
+  placeholder String?
+  /// Boolean flag to hide input in UI (e.g. API Keys)
+  isSecret    Boolean   @default(false)
+  isRequired  Boolean   @default(true)
+  order       Int       @default(0)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  translations String?   // JSON object for dynamic language translations
+  mcpServer   McpServer @relation(fields: [mcpServerId], references: [id], onDelete: Cascade)
+}
+
+/// Standardized Operation Procedure (SOP) Recipe
+model WorkflowRecipe {
+  id            String         @id @default(cuid())
+  name          String
+  nameZh        String
+  description   String
+  descriptionZh String
+  icon          String?
+  isFeatured    Boolean        @default(false)
+  order         Int            @default(0)
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  translations       String?        // JSON object for dynamic language translations
+  badge              String?        // Status or category highlighting (e.g. "PRO", "New")
+  flowData           String?        // JSON string for visualization metadata (node positions, connections)
+  recommendedPrompts String?        // JSON string for expert guidance
+  installHelp        String?        // Detailed combined installation guide (EN)
+  installHelpZh      String?        // Detailed combined installation guide (ZH)
+  combinedInstallCmd String?        // One-click combined install command
+  items              WorkflowItem[]
+}
+
+/// Specific MCP server step within a Workflow Recipe
+model WorkflowItem {
+  id               String         @id @default(cuid())
+  workflowRecipeId String
+  mcpServerId      String?
+  skillId          String?
+  order            Int            @default(0)
+  /// Optional usage note for this step
+  note             String?
+  mcpServer        McpServer?     @relation(fields: [mcpServerId], references: [id], onDelete: Cascade)
+  skill            Skill?         @relation(fields: [skillId], references: [id], onDelete: Cascade)
+  workflowRecipe   WorkflowRecipe @relation(fields: [workflowRecipeId], references: [id], onDelete: Cascade)
+}
+
+/// Agent Skills (pre-prompts, tools, or logic fragments)
+model Skill {
+  id               String                 @id @default(cuid())
+  name             String                 @unique
+  slug             String                 @unique
+  description      String
+  descriptionZh    String
+  summaryZh        String?
+  githubUrl        String?
+  downloadUrl      String?
+  author           String?
+  version          String?
+  stars            Int                    @default(0)
+  views            Int                    @default(0)
+  downloads        Int                    @default(0)
+  securityLevel    String                 @default("GREEN")
+  securityNote     String?
+  securityNoteZh   String?
+  isActive         Boolean                @default(true)
+  isFeatured       Boolean                @default(false)
+  status           String                 @default("PUBLISHED")
+  geekInstallHelp   String?
+  geekInstallHelpEn String?
+  noobInstallHelp   String?
+  noobInstallHelpEn String?
+  /// Parameter descriptions as JSON string
+  parameters        String?
+  /// Project architecture / high-level design
+  architecture      String?
+  architectureZh    String?
+  /// Folder structure overview
+  folderStructure   String?
+  folderStructureZh String?
+  /// Key file descriptions
+  keyFiles          String?
+  keyFilesZh        String?
+  /// Main features or tools (JSON string or formatted text)
+  capabilities      String?
+  /// Detailed tools list (JSON string)
+  tools             String?
+  /// Detailed resources list (JSON string)
+  resources         String?
+  /// Detailed prompts list (JSON string)
+  prompts           String?
+  /// System requirements or dependencies (JSON string)
+  dependencies      String?
+  createdAt        DateTime               @default(now())
+  updatedAt        DateTime               @updatedAt
+  translations     String?                // JSON object for dynamic language translations
+  categories       SkillCategory[]
+  requiredEnvs     SkillRequiredEnv[]
+  installTemplates SkillInstallTemplate[]
+  workflowItems    WorkflowItem[]
+}
+
+/// Joint table for Skill and Category (Many-to-Many)
+model SkillCategory {
+  skillId    String
+  categoryId String
+  category   Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  skill      Skill    @relation(fields: [skillId], references: [id], onDelete: Cascade)
+
+  @@id([skillId, categoryId])
+}
+
+/// Installation instructions for a specific Skill on a specific Client App
+model SkillInstallTemplate {
+  id                  String            @id @default(cuid())
+  skillId             String
+  clientApplicationId String
+  installCommand      String
+  configPath          String?
+  instructions        String?
+  createdAt           DateTime          @default(now())
+  updatedAt           DateTime          @updatedAt
+  clientApplication   ClientApplication @relation(fields: [clientApplicationId], references: [id], onDelete: Cascade)
+  skill               Skill             @relation(fields: [skillId], references: [id], onDelete: Cascade)
+
+  @@unique([skillId, clientApplicationId])
+}
+
+/// Environment variable requirements for an Agent Skill
+model SkillRequiredEnv {
+  id          String   @id @default(cuid())
+  skillId     String
+  /// The shell environment variable name
+  envKey      String
+  label       String
+  labelZh     String
+  placeholder String?
+  /// Boolean flag to hide input in UI (e.g. API Keys)
+  isSecret    Boolean  @default(false)
+  isRequired  Boolean  @default(true)
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  translations String?  // JSON object for dynamic language translations
+  skill       Skill    @relation(fields: [skillId], references: [id], onDelete: Cascade)
+}
+
+/// Dynamic content pages (Privacy, Terms, etc.)
+model SitePage {
+  id        String   @id @default(cuid())
+  slug      String   @unique
+  title     String
+  titleZh   String
+  contentEn String
+  contentZh String
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  translations String?   // JSON object for dynamic language translations
+}
+
+/// Global system settings and key-value configs
+model SystemConfig {
+  id        String   @id @default(cuid())
+  /// Unique key (e.g. "site_name_en", "ai_api_key")
+  configKey String   @unique
+  /// Value stored as string
+  configVal String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+/// Tasks for the AI Crawler tool
+model CrawlerTask {
+  id        String       @id @default(cuid())
+  url       String
+  type      String
+  status    String       @default("RUNNING")
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+  logs      CrawlerLog[]
+}
+
+/// Real-time logs for a Crawler Task
+model CrawlerLog {
+  id        String      @id @default(cuid())
+  taskId    String
+  message   String
+  level     String      @default("INFO")
+  createdAt DateTime    @default(now())
+  task      CrawlerTask @relation(fields: [taskId], references: [id], onDelete: Cascade)
+}

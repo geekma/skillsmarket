@@ -1,0 +1,280 @@
+{
+  "brand": "Superpuissance IA",
+  "brandFull": "Marché des superpuissances d'IA",
+  "slogan": "Le, la, les, l’",
+  "sloganHighlight": "Marché des superpuissances d'intelligence artificielle",
+  "sloganSub": "Serveurs MCP + Compétences des agents + Flux de travail SOP. Donnez à votre IA un super pouvoir en un seul endroit.",
+  "nav": {
+    "mcp": "MCP",
+    "skills": "Skills",
+    "workflows": "Flux de travail",
+    "submit": "Soumettre"
+  },
+  "search": {
+    "placeholder": "Rechercher MCP, Compétences, Flux de travail...",
+    "noResults": "Aucun résultat trouvé pour",
+    "results": "Résultats de recherche",
+    "finding": "Recherche en cours...",
+    "foundResults": "{{count}} résultats trouvés",
+    "noResultsFound": "Aucun résultat trouvé",
+    "tryAi": "Essayez différents mots-clés, ou utilisez la recherche IA ?",
+    "aiThinking": "L'IA est en train de penser...",
+    "askAi": "Demandez à l'assistant IA",
+    "aiEnhanced": "Recherche améliorée par IA",
+    "aiFailed": "La recherche par IA a échoué"
+  },
+  "hero": {
+    "trendingSkills": "Compétences en vogue",
+    "popularMcps": "MCP populaires",
+    "more": "Plus"
+  },
+  "tabs": {
+    "workflows": "Flux de travail",
+    "mcp": "MCP",
+    "skills": "Compétences"
+  },
+  "sort": {
+    "label": "Trier",
+    "downloads": "DL",
+    "views": "Avis, Vues"
+  },
+  "filter": {
+    "all": "Tout",
+    "allScenes": "Tout"
+  },
+  "common": {
+    "back": "Retour",
+    "backHome": "Retour à l'accueil",
+    "backMcps": "Retour aux MCPs",
+    "backSkills": "Retour aux Compétences",
+    "backWorkflows": "Retour aux flux de travail",
+    "more": "Plus…",
+    "details": "Détails",
+    "sourceCode": "Code source",
+    "safe": "Sûr",
+    "review": "Revue",
+    "featured": "En vedette",
+    "loading": "Chargement...",
+    "notFound": "Introuvable",
+    "noMcps": "Aucun MCP trouvé",
+    "noMcpsSub": "Essayez différents mots-clés ou soumettez un nouveau MCP",
+    "noSkills": "Aucune compétence trouvée",
+    "views": "vues",
+    "downloads": "téléchargements",
+    "timesDownload": "téléchargements",
+    "timesView": "avis / vues"
+  },
+  "install": {
+    "quickInstall": "Installation rapide",
+    "oneClickAll": "Installation de toutes les MCP en un clic",
+    "fillConfig": "1. Remplir la configuration",
+    "envVars": "Variables d'environnement",
+    "required": "Obligatoire",
+    "noConfig": "Aucune configuration supplémentaire n'est nécessaire.",
+    "installGuide": "2. Guide d'installation",
+    "copyConfig": "3. Copier la configuration",
+    "generatedCode": "Code généré",
+    "guide": "Guide",
+    "geek": "Geek",
+    "copy": "Copier",
+    "copied": "Copié",
+    "copyAll": "Copier tout",
+    "installSteps": "Étapes d'installation",
+    "noInstallConfig": "Aucune configuration d'installation n'est disponible pour cette plate-forme.",
+    "noInstallCmd": "Pas de commande d'installation",
+    "pasteAndExecute": "Copiez toutes les commandes ci-dessous et collez-les pour les exécuter",
+    "setupEnv": "Configurer l'environnement"
+  },
+  "detail": {
+    "aboutMcp": "À propos de ce MCP",
+    "aboutSkill": "À propos de cette compétence",
+    "techDesc": "Description technique",
+    "securityCheck": "Contrôle de sécurité",
+    "packageInfo": "Informations sur le colis",
+    "skillInfo": "Informations sur la compétence",
+    "npmPackage": "Paquet NPM",
+    "author": "Auteur",
+    "version": "Version",
+    "installMethod": "Méthode d'installation",
+    "categories": "Catégories"
+  },
+  "security": {
+    "greenTitle": "🟢 Sûr (Vert)",
+    "greenDesc": "Accède uniquement aux données du réseau public. Aucun accès au disque local.",
+    "yellowTitle": "🟡 Prudence (Jaune)",
+    "yellowDesc": "Nécessite l'accès à des répertoires locaux spécifiques. Surveillance de la charge utile.",
+    "redTitle": "🔴 Risque élevé (Rouge)",
+    "redDesc": "Permet l'exécution de commandes arbitraires. À n'utiliser que dans des environnements isolés.",
+    "noteLabel": "Note de sécurité détaillée :"
+  },
+  "workflow": {
+    "title": "Recettes de flux de travail SOP",
+    "subtitle": "Configuration en un clic pour des environnements d'entreprise complets",
+    "viewAll": "Voir tout",
+    "includedMcps": "MCPs inclus",
+    "includedMcpServers": "Included MCP Servers",
+    "contains": "Contient",
+    "mcpServers": "serveurs MCP",
+    "mcpsIncluded": "{{count}} MCPs inclus"
+  },
+  "footer": {
+    "desc": "Le Marché des Superpouvoirs de l'IA. MCP + Compétences + Flux de travail au même endroit.",
+    "mcpServers": "Serveurs MCP",
+    "browseAll": "Parcourir tout",
+    "popular": "Populaire",
+    "topDownloads": "Top des téléchargements",
+    "about": "À propos",
+    "privacyPolicy": "Politique de confidentialité",
+    "termsOfService": "Conditions d'utilisation",
+    "contactUs": "Contactez-nous",
+    "copyright": "© 2026 Marché de la superpuissance IA — Conçu pour tous les utilisateurs d'IA."
+  },
+  "lang": {
+    "switchTo": "chinois"
+  },
+  "admin": {
+    "nav": {
+      "dashboard": "Tableau de bord",
+      "mcps": "MCPs",
+      "skills": "Compétences",
+      "workflows": "Flux de travail",
+      "clients": "Clients",
+      "categories": "Catégories",
+      "crawler": "Robot d'exploration web",
+      "settings": "Paramètres"
+    },
+    "layout": {
+      "adminPanel": "Administrateur",
+      "backToFrontend": "Accueil / Maison",
+      "changePassword": "Changer le mot de passe",
+      "logout": "Déconnexion",
+      "verifyingSession": "Vérification de la session..."
+    },
+    "dashboard": {
+      "title": "Tableau de bord",
+      "subtitle": "Gérer les serveurs MCP, les compétences, les plates-formes clients et les étiquettes de catégorie.",
+      "stats": {
+        "mcps": "Serveurs MCP",
+        "skills": "Compétences d'agent",
+        "clients": "Applications clientes",
+        "categories": "Catégories",
+        "workflows": "Flux de travail des procédures opérationnelles standard"
+      },
+      "quickActions": "Actions rapides",
+      "manageMcps": "Gérer les MCP",
+      "manageMcpsDesc": "Ajouter, modifier, approuver et gérer les services MCP",
+      "manageSkills": "Gérer les compétences",
+      "manageSkillsDesc": "Gérer la bibliothèque des compétences des agents",
+      "crawlerTool": "Outil de robot d'exploration IA",
+      "crawlerToolDesc": "Explorer les dépôts GitHub et générer des informations automatiquement",
+      "systemSettings": "Paramètres du système",
+      "systemSettingsDesc": "Modifier le mot de passe administrateur, la configuration de l'IA, etc."
+    },
+    "common": {
+      "id": "ID",
+      "name": "Name",
+      "nameZh": "Chinese Name",
+      "slug": "Slug",
+      "categories": "Categories",
+      "stars": "Stars",
+      "downloads": "Téléchargements",
+      "security": "Sécurité",
+      "status": "Statut",
+      "isActive": "Actif / Active",
+      "actions": "Actions",
+      "edit": "Éditer",
+      "delete": "Supprimer",
+      "scan": "Scanne",
+      "scanning": "Numérisation",
+      "save": "Sauvegarder",
+      "cancel": "Annuler",
+      "loading": "Chargement...</think_never_used_51bce0c785ca2f68081bfa7d91973934>",
+      "noResults": "Aucun résultat trouvé",
+      "totalCount": "Total de {{count}} {{type}}",
+      "newItem": "Nouveau {{type}}",
+      "confirmDelete": "Êtes-vous sûr de vouloir supprimer {{name}} ? Cette action ne peut pas être annulée.",
+      "operationFailed": "Échec de l'opération",
+      "networkError": "Erreur réseau",
+      "order": "Commande",
+      "featured": "En vedette",
+      "yes": "Oui",
+      "no": "Non",
+      "optional": "Optionnel",
+      "configFormat": "Format de configuration",
+      "batch": {
+        "selected": "{{count}} éléments sélectionnés",
+        "approve": "Approuver par lots</think_never_used_51bce0c785ca2f68081bfa7d91973934>Wait no, wait, wait, another way? No, that's the standard translation. Yeah, that's right.</think_never_used_51bce0c785ca2f68081bfa7d91973934>Approuver par lots</think_never_used_51bce0c785ca2f68081bfa7d91973934>Wait, actually, sometimes it's also \"Approbation par lots, but as a command/button label, \"Approuver par lots\" is more natural. Yeah, that's the correct translation here.</think_never_used_51bce0c785ca2f68081bfa7d91973934>Approuver par lots",
+        "reject": "Rejet de lot",
+        "online": "Lot en ligne",
+        "offline": "Lot hors ligne",
+        "confirmApprove": "Approuvez-vous les {{count}} éléments sélectionnés ?",
+        "confirmReject": "Refuser les {{count}} éléments sélectionnés ?",
+        "confirmOnline": "Mettre les {{count}} éléments sélectionnés en ligne ?",
+        "confirmOffline": "Souhaitez-vous mettre les {{count}} éléments sélectionnés hors ligne ?"
+      },
+      "statusLabel": {
+        "PENDING": "En attente",
+        "PUBLISHED": "Publié",
+        "REJECTED": "Rejeté",
+        "online": "En ligne",
+        "offline": "Hors ligne"
+      }
+    },
+    "crawler": {
+      "title": "Robot d'exploration IA et Entrée automatique",
+      "subtitle": "Saisissez l'URL du dépôt, l'intelligence artificielle analysera, traduira et catégorisera automatiquement.",
+      "urlPlaceholder": "Saisissez l'URL du dépôt ou du fichier GitHub...",
+      "analyze": "Analyse Intelligente et Importation",
+      "analyzing": "IA en train d'analyser...",
+      "logs": "Journaux d'analyse",
+      "submitRepo": "Soumettre un dépôt GitHub",
+      "submitRepoDesc": "Saisissez l'URL du dépôt GitHub du serveur MCP ou de la compétence d'agent. Le système parcourra le fichier README, extraira les fonctionnalités, générera des descriptions à l'aide de l'IA et les ajoutera au pool d'attente.",
+      "entityType": "Type d'entité",
+      "agentSkill": "Compétence d'agent",
+      "repoUrl": "URL du dépôt",
+      "processing": "Traitement en cours...",
+      "startCrawl": "Démarrer le crawl",
+      "statusLabel": {
+        "SUCCESS": "Succès",
+        "ERROR": "Erreur"
+      },
+      "waitingTask": "En attente d'une tâche...",
+      "crawlSuccess": "Le crawl est terminé, veuillez vérifier dans la liste.",
+      "crawlFailed": "Échec de la requête de crawl.",
+      "crawlPartialFailed": "Crawl failed: Process interrupted, please check logs.",
+      "networkError": "Network or connection error, crawl interrupted."
+    },
+    "settings": {
+      "title": "System Settings",
+      "settingsDesc": "Manage global system configurations, AI model parameters, etc.",
+      "siteInfo": "Site Information",
+      "sitePages": "Site Pages",
+      "aiSettings": "AI Interface Settings (OpenAI Compatible)",
+      "apiKeyDesc": "Saisissez votre clé API si vous avez besoin d'appeler un LLM dans les fonctionnalités de l'agent.",
+      "baseUrl": "URL de base",
+      "baseUrlDesc": "Remplissez l'adresse correspondante si vous utilisez un proxy ou des services tiers compatibles.",
+      "modelId": "Identifiant de modèle",
+      "saveSuccess": "Enregistré avec succès !",
+      "saveError": "Échec de l'enregistrement.",
+      "saveChanges": "Enregistrer les modifications",
+      "saving": "Enregistrement...",
+      "security": {
+        "title": "Options de sécurité",
+        "changePassword": "Modifier le mot de passe administrateur"
+      }
+    },
+    "password": {
+      "title": "Changer votre mot de passe",
+      "desc": "Pour des raisons de sécurité, vous devez réinitialiser votre mot de passe pour continuer.",
+      "oldPassword": "Mot de passe actuel",
+      "newPassword": "Nouveau mot de passe",
+      "confirmPassword": "Confirmer le nouveau mot de passe",
+      "updating": "Mise à jour en cours...",
+      "updateBtn": "Mettre à jour le mot de passe",
+      "passwordMismatch": "Les mots de passe ne correspondent pas",
+      "passwordTooShort": "Nouveau mot de passe doit comporter au moins 6 caractères",
+      "passwordSame": "Le nouveau mot de passe ne peut pas être identique à l'ancien mot de passe.",
+      "updateError": "Échec de la mise à jour, veuillez réessayer."
+    }
+  }
+}
